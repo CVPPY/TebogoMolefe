@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebogo Molefe - Professional CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            min-height: 297mm;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 30px;
+            position: relative;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.1) 50%);
+        }
+        
+        .main-content {
+            padding: 40px 40px;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            display: block;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .name {
+            font-size: 2.8em;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .title {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .contact-info {
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+        
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            opacity: 0.9;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+        }
+        
+        .main-section-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e74c3c;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .main-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #f39c12;
+        }
+        
+        .profile-text {
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #555;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+        
+        .experience-item, .education-item {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .experience-item:last-child, .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .job-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .company {
+            font-size: 1.05em;
+            color: #e74c3c;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .date-location {
+            font-size: 0.95em;
+            color: #7f8c8d;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        
+        .job-description {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .achievements {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .achievements li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .achievements li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .skill-category {
+            margin-bottom: 25px;
+        }
+        
+        .skill-category-title {
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ecf0f1;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 8px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-list li:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+        
+        .award-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .award-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .award-details {
+            font-size: 0.95em;
+            color: #7f8c8d;
+        }
+        
+        .certification-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #f39c12;
+        }
+        
+        .cert-name {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        
+        .cert-issuer {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+        
+        .languages {
+            list-style: none;
+        }
+        
+        .languages li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+        }
+        
+        .language-level {
+            font-size: 0.85em;
+            background: rgba(255,255,255,0.2);
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; margin: 0; }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 10px;
+            }
+            .sidebar, .main-content {
+                padding: 20px;
+            }
+            .name { font-size: 2.2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <span>blackseries.dj@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <span>060 314 8461</span>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span>Potchefstroom, 2531</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">TECHNICAL SKILLS</h3>
+                <div class="skill-category">
+                    <h4 class="skill-category-title">Design & Multimedia</h4>
+                    <ul class="skill-list">
+                        <li>Engineering Graphics & Design</li>
+                        <li>AutoCAD 2D & 3D</li>
+                        <li>Autodesk Inventor</li>
+                        <li>Fusion 360</li>
+                        <li>Revit Architecture</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4 class="skill-category-title">Programming & Development</h4>
+                    <ul class="skill-list">
+                        <li>Python Programming</li>
+                        <li>Web Development (HTML/CSS)</li>
+                        <li>Database Management</li>
+                        <li>Delphi</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4 class="skill-category-title">Robotics & Electronics</h4>
+                    <ul class="skill-list">
+                        <li>Robotics Programming</li>
+                        <li>BBC Micro:Bit</li>
+                        <li>LEGO Mindstorms</li>
+                    
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">CERTIFICATIONS</h3>
+                <div class="certification-item">
+                    <div class="cert-name">TurboCAD 2D and 3D Certified</div>
+                    <div class="cert-issuer">Professional Certification</div>
+                </div>
+                <div class="certification-item">
+                    <div class="cert-name">AutoCAD Architecture</div>
+                    <div class="cert-issuer">Autodesk Certified</div>
+                </div>
+                <div class="certification-item">
+                    <div class="cert-name">Rugby Development Level 1</div>
+                    <div class="cert-issuer">SA Rugby Union</div>
+                </div>
+                <div class="certification-item">
+                    <div class="cert-name">First Aid Level 1</div>
+                    <div class="cert-issuer">Certified Provider</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">LANGUAGES</h3>
+                <ul class="languages">
+                    <li>
+                        <span>English</span>
+                        <span class="language-level">Fluent</span>
+                    </li>
+                    <li>
+                        <span>Setswana</span>
+                        <span class="language-level">Native</span>
+                    </li>
+                    <li>
+                        <span>Afrikaans</span>
+                        <span class="language-level">Conversational</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">INTERESTS</h3>
+                <ul class="skill-list">
+                    <li>Competitive Rugby</li>
+                    <li>Technology Innovation</li>
+                    <li>3D Modeling & Design</li>
+                    <li>Youth Mentoring</li>
+                    <li>STEM Education</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1 class="name">TEBOGO MOLEFE</h1>
+                <p class="title">EDUCATOR</p>
+            </div>
+
+            <div class="section">
+                <h2 class="main-section-title">PROFILE</h2>
+                <p class="profile-text">
+                    Dynamic educator with comprehensive expertise in EGD (Engineering Graphics & Design) and Information Technology, specializing in innovative, student-centered teaching methodologies. Committed to unlocking every child's potential through integrated STEM education, focusing on both academic excellence and essential life skills development in the digital age. Passionate about bridging the gap between traditional education and modern technological applications.
+                </p>
+                <p class="profile-text">
+                    Proven record of provincial and district achievements. Skilled in curriculum design, technology integration, and fostering critical thinking.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2 class="main-section-title">PROFESSIONAL EXPERIENCE</h2>
+                
+                <div class="experience-item">
+                    <h3 class="job-title">Senior EGD Educator</h3>
+                    <p class="company">Curro Northern Academy</p>
+                    <p class="date-location">January 2023 - December 2024 | Grade 8-12</p>
+                    <p class="job-description">
+                        Lead educator responsible for comprehensive Engineering Graphics & Design delivery across senior phases, with focus on preparing students for higher education and careers.
+                    </p>
+                    <ul class="achievements">
+                        <li>Achieving 100% Pass rate in 2023 and 2024 in EGD</li>
+                        <li>Developed and implemented innovative project-based learning approaches that increased student engagement by 40%</li>
+                        <li>Integrated cutting-edge CAD technologies into curriculum</li>
+                        <li>Collaborated with industry professionals to provide real-world learning experiences</li>
+                        <li>Led school technology initiatives and digital transformation projects</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3 class="job-title">Life Orientation Educator</h3>
+                    <p class="company">Curro Northern Academy</p>
+                    <p class="date-location">January 2023 - December 2024 | Grade 10 & 11</p>
+                    <p class="job-description">
+                        Taught Life Orientation with emphasis on personal growth, career guidance, and social skills.
+                    </p>
+                    <ul class="achievements">
+                        <li>Developed life skills workshops that improved student confidence and decision-making abilities</li>
+                        <li>Implemented career guidance programs connecting students with industry mentors</li>
+                        <li>Created inclusive learning environments supporting diverse student backgrounds</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3 class="job-title">Digital & Technology Educator</h3>
+                    <p class="company">St. Patrick's College</p>
+                    <p class="date-location">2025 - Present | Grades 8 & 9</p>
+                    <p class="job-description">
+                        Pioneered digital literacy programs for primary school students, introducing fundamental programming concepts and digital citizenship principles.
+                    </p>
+                    <ul class="achievements">
+                        <li>Established the school's first comprehensive digital technology curriculum</li>
+                        <li>Trained fellow educators in educational technology integration</li>
+                        <li>Led robotics club that won multiple regional competitions</li>
+                        <li>Developed age-appropriate coding programs using Scratch and BBC Micro:Bit</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="main-section-title">EDUCATION & QUALIFICATIONS</h2>
+                
+                <div class="education-item">
+                    <h3 class="job-title">Bachelor of Education (B.Ed) - Senior & FET Phase</h3>
+                    <p class="company">North-West University</p>
+                    <p class="date-location">Major: EGD (Engineering Graphics & Design) | IT (Information Technology)</p>
+                    <p class="job-description">
+                        Specialized in advanced pedagogical methods for STEM education, curriculum development, and educational technology integration. Graduated with distinction in practical teaching components.
+                    </p>
+                </div>
+
+                <div class="education-item">
+                    <h3 class="job-title">Higher Certificate in Education</h3>
+                    <p class="company">North-West University</p>
+                    <p class="date-location">Foundation Phase Teaching Methodology</p>
+                    <p class="job-description">
+                        Comprehensive training in early childhood education principles, developmental psychology, and inclusive teaching practices.
+                    </p>
+                </div>
+
+                <div class="education-item">
+                    <h3 class="job-title">National Senior Certificate</h3>
+                    <p class="company">High School Graduate</p>
+                    <p class="date-location">Mathematics, Physical Sciences, Engineering Graphics & Design</p>
+                    <p class="job-description">
+                        Strong foundation in STEM subjects with particular excellence in technical drawing and mathematical problem-solving.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="main-section-title">ACHIEVEMENTS & RECOGNITION</h2>
+                
+                <div class="award-item">
+                    <div class="award-title">🏆 First Place - Limpopo Technical Skills Competition (Provincial)</div>
+                    <div class="award-details">
+                        Outstanding performance in engineering design and technical problem-solving • 2024
+                    </div>
+                </div>
+                
+                <div class="award-item">
+                    <div class="award-title">🥇 Top EGD Teacher - Provincial Recognition Competition</div>
+                    <div class="award-details">
+                        Recognized for innovative teaching methods and exceptional student outcomes • 2024
+                    </div>
+                </div>
+                
+                <div class="award-item">
+                    <div class="award-title">🏆 First Place - Capricorn South & North District Competition</div>
+                    <div class="award-details">
+                        Excellence in technical skills and educational innovation • Limpopo
+                    </div>
+                </div>
+                
+                <div class="award-item">
+                    <div class="award-title">🥇 District Level Excellence Award</div>
+                    <div class="award-details">
+                        First place achievement in technical skills competition demonstrating exceptional performance in EGD • 2024
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2 class="main-section-title">ADDITIONAL QUALIFICATIONS</h2>
+                <ul class="achievements">
+                    <li><strong>Rugby Coaching Certification (Level 1):</strong> Qualified to coach youth rugby and promote sportsmanship values</li>
+                    <li><strong>First Aid Level 1 Certification:</strong> Trained in advanced first aid and emergency response procedures</li>
+                    <li><strong>Fire Fighting Level 1:</strong> Basic fire safety and emergency response training</li>
+                    <li><strong>Advanced Microsoft Office Suite:</strong> Proficient in Word, Excel, PowerPoint, and Outlook</li>
+                    <li><strong>TurboCAD 2D and 3D Certified:</strong> Proficient in TurboCAD for advanced design projects</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
